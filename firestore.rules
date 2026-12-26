@@ -1,0 +1,175 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 4.1: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Primitives ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedEmail() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedEmail() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'aarjavj745@gmail.com'
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // --- Validation Blueprints ---
+    function isValidContribution(data) {
+      let reqKeys = [
+        'kind',
+        'year',
+        'branchId',
+        'subjectKey',
+        'subjectTitle',
+        'title',
+        'tag',
+        'examSession',
+        'description',
+        'storageMode',
+        'externalUrl',
+        'filename',
+        'mimeType',
+        'fileSizeBytes',
+        'chunkCount',
+        'thumbDataUrl',
+        'uploaderUid',
+        'uploaderName',
+        'createdAt'
+      ];
+      return data.keys().hasAll(reqKeys)
+        && data.keys().hasOnly(reqKeys)
+        && data.kind in ['pyq', 'notes']
+        && data.year in ['1', '2', '3', '4']
+        && data.branchId is string
+        && data.branchId.size() >= 2
+        && data.branchId.size() <= 32
+        && data.branchId.matches('^[a-z0-9\\-]+$')
+        && data.subjectKey is string
+        && data.subjectKey.size() >= 2
+        && data.subjectKey.size() <= 80
+        && data.subjectKey.matches('^[a-z0-9\\-]+$')
+        && data.subjectTitle is string
+        && data.subjectTitle.size() >= 2
+        && data.subjectTitle.size() <= 120
+        && data.title is string
+        && data.title.size() >= 2
+        && data.title.size() <= 140
+        && data.tag is string
+        && data.tag.size() <= 40
+        && data.examSession is string
+        && data.examSession.size() <= 40
+        && data.description is string
+        && data.description.size() <= 300
+        && data.storageMode in ['firestore-chunks', 'external-link']
+        && data.externalUrl is string
+        && data.externalUrl.size() <= 500
+        && (
+          (data.storageMode == 'firestore-chunks' && data.externalUrl == '' && data.chunkCount >= 1 && data.chunkCount <= 12 && data.fileSizeBytes >= 1 && data.fileSizeBytes <= 5242880) ||
+          (data.storageMode == 'external-link' && data.externalUrl.matches('^https?://.+') && data.chunkCount == 0 && data.fileSizeBytes == 0)
+        )
+        && data.filename is string
+        && data.filename.size() >= 1
+        && data.filename.size() <= 180
+        && data.mimeType in ['application/pdf', 'image/jpeg', 'image/png', 'image/webp', 'text/uri-list']
+        && data.fileSizeBytes is int
+        && data.chunkCount is int
+        && data.thumbDataUrl is string
+        && data.thumbDataUrl.size() <= 120000
+        && (data.thumbDataUrl == '' || data.thumbDataUrl.matches('^data:image/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$'))
+        && data.uploaderUid is string
+        && data.uploaderUid.size() >= 1
+        && data.uploaderUid.size() <= 128
+        && data.uploaderUid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.uploaderUid == request.auth.uid
+        && data.uploaderName is string
+        && data.uploaderName.size() >= 1
+        && data.uploaderName.size() <= 80
+        && data.createdAt is timestamp
+        && data.createdAt == request.time;
+    }
+
+    function isValidFileChunk(data) {
+      let reqKeys = ['index', 'dataBase64', 'uploaderUid'];
+      return data.keys().hasAll(reqKeys)
+        && data.keys().hasOnly(reqKeys)
+        && data.index is int
+        && data.index >= 0
+        && data.index < 12
+        && data.dataBase64 is string
+        && data.dataBase64.size() >= 1
+        && data.dataBase64.size() <= 750000
+        && data.uploaderUid is string
+        && data.uploaderUid.size() >= 1
+        && data.uploaderUid.size() <= 128
+        && data.uploaderUid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.uploaderUid == request.auth.uid;
+    }
+
+    // --- Collection Rules ---
+
+    // Startup connection check document
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
+    }
+
+    // Admin registry (explicit UIDs)
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list, write: if false;
+    }
+
+    // Public catalog of student-uploaded PYQs & Notes (zero PII stored)
+    match /contributions/{contributionId} {
+      allow get: if isValidId(contributionId);
+      allow list: if true;
+      allow create: if isVerifiedEmail()
+        && isValidId(contributionId)
+        && isValidContribution(incoming());
+      allow update: if false;
+      allow delete: if isVerifiedEmail()
+        && isValidId(contributionId)
+        && (existing().uploaderUid == request.auth.uid || isAdmin());
+
+      // Chunked file bytes subcollection (Master Gate synced with parent Contribution)
+      match /chunks/{chunkId} {
+        allow get: if isValidId(contributionId) && isValidId(chunkId);
+        allow list: if isValidId(contributionId);
+        allow create: if isVerifiedEmail()
+          && isValidId(contributionId)
+          && isValidId(chunkId)
+          && isValidFileChunk(incoming())
+          && getAfter(/databases/$(database)/documents/contributions/$(contributionId)).data.uploaderUid == request.auth.uid
+          && getAfter(/databases/$(database)/documents/contributions/$(contributionId)).data.storageMode == 'firestore-chunks'
+          && incoming().index < getAfter(/databases/$(database)/documents/contributions/$(contributionId)).data.chunkCount;
+        allow update: if false;
+        allow delete: if isVerifiedEmail()
+          && isValidId(contributionId)
+          && isValidId(chunkId)
+          && (existing().uploaderUid == request.auth.uid || isAdmin());
+      }
+    }
+  }
+}

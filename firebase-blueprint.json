@@ -1,0 +1,198 @@
+{
+  "entities": {
+    "Contribution": {
+      "title": "Contribution",
+      "description": "A student-contributed question paper (PYQ) or study notes document stored in MEDIBUDDY.",
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["pyq", "notes"],
+          "description": "Whether this item is a previous year question paper or study notes."
+        },
+        "year": {
+          "type": "string",
+          "enum": ["1", "2", "3", "4"],
+          "description": "Academic year (1 to 4)."
+        },
+        "branchId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Branch identifier such as ai, core, cyber, ds, or all."
+        },
+        "subjectKey": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Normalized subject identifier slug."
+        },
+        "subjectTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Display name of the subject."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Title of the paper or notes bundle."
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40,
+          "description": "Short classification tag such as End Sem, MST-1, or Unit 1-3."
+        },
+        "examSession": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40,
+          "description": "Optional exam session or academic term."
+        },
+        "description": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300,
+          "description": "Optional short note about the uploaded material."
+        },
+        "storageMode": {
+          "type": "string",
+          "enum": ["firestore-chunks", "external-link"],
+          "description": "Whether file bytes live in Firestore chunks or an external HTTPS link."
+        },
+        "externalUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "External link when storageMode is external-link; empty string otherwise."
+        },
+        "filename": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180,
+          "description": "Download filename with extension."
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": [
+            "application/pdf",
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "text/uri-list"
+          ],
+          "description": "MIME type of the uploaded file or link."
+        },
+        "fileSizeBytes": {
+          "type": "integer",
+          "description": "Byte size of uploaded file (0 for external links, max 5242880 bytes)."
+        },
+        "chunkCount": {
+          "type": "integer",
+          "description": "Number of chunks in the chunks subcollection (0 to 12)."
+        },
+        "thumbDataUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120000,
+          "description": "Optional compact JPEG/WebP preview thumbnail data URL."
+        },
+        "uploaderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Firebase Auth UID of the student who uploaded the item."
+        },
+        "uploaderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public contributor display name."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the contribution was created."
+        }
+      },
+      "required": [
+        "kind",
+        "year",
+        "branchId",
+        "subjectKey",
+        "subjectTitle",
+        "title",
+        "tag",
+        "examSession",
+        "description",
+        "storageMode",
+        "externalUrl",
+        "filename",
+        "mimeType",
+        "fileSizeBytes",
+        "chunkCount",
+        "thumbDataUrl",
+        "uploaderUid",
+        "uploaderName",
+        "createdAt"
+      ]
+    },
+    "FileChunk": {
+      "title": "FileChunk",
+      "description": "A ~500 KB raw base64 chunk of an uploaded PDF or image file.",
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "description": "Zero-based chunk sequence index."
+        },
+        "dataBase64": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 750000,
+          "description": "Base64-encoded slice of the uploaded file."
+        },
+        "uploaderUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Firebase Auth UID matching the parent Contribution uploaderUid."
+        }
+      },
+      "required": ["index", "dataBase64", "uploaderUid"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Optional extra admin marker keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was recorded."
+        }
+      },
+      "required": ["grantedAt"]
+    }
+  },
+  "firestore": {
+    "/contributions/{contributionId}": {
+      "schema": { "$ref": "#/entities/Contribution" },
+      "description": "Publicly readable catalog of student-uploaded PYQs and study notes."
+    },
+    "/contributions/{contributionId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/FileChunk" },
+      "description": "Chunked binary slices for uploaded PDFs and images."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Explicit admin UID markers for moderation."
+    }
+  }
+}

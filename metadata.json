@@ -1,0 +1,6 @@
+{
+  "name": "Medicaps Paper Hub",
+  "description": "Previous year question papers portal for Medicaps University students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
