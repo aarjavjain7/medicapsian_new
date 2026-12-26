@@ -15,6 +15,7 @@ export interface BranchItem {
 
 export type LiveSubjectId =
   | 'csa'
+  | 'data-structures'
   | 'expert-systems'
   | 'fmea'
   | 'ai'
@@ -110,6 +111,13 @@ export const YEAR_2_AI_SUBJECTS: SubjectItem[] = [
     title: 'Computer System Architecture',
     shortCode: 'CSA',
     papersSummary: 'Previous year papers: Dec 2022 – Dec 2025 (5 papers)',
+    live: true,
+  },
+  {
+    id: 'data-structures',
+    title: 'Data Structures',
+    shortCode: 'DS',
+    papersSummary: 'Previous year papers: Dec 2022 – Dec 2025 (4 papers) + Syllabus',
     live: true,
   },
 ];
@@ -1444,5 +1452,211 @@ export const SUBJECT_PORTALS: Record<LiveSubjectId, SubjectPortalConfig> = {
       'Topics are grouped across the five CSA units from CS3CO22 / CS3CO34 / BC3CO54 End Sem (Dec 2022 – Dec 2025) and Mid Sem (Sep & Nov 2025) papers. Note: MST I & II 2025 cover Units 1–4 only.',
     footerText:
       'CS3CO34 Computer System Architecture · Department of CSE (AI), Medicaps University. Papers belong to Medicaps University and are shared here for students preparing for mid-sem and end-sem exams.',
+  },
+  'data-structures': {
+    id: 'data-structures',
+    year: '2',
+    hash: '#data-structures',
+    dialogLabel: 'Data Structures question papers and syllabus',
+    heroTitle: 'Every Data Structures paper, plus the syllabus.',
+    heroLead:
+      'CS3CO31 / BC3CO36 for B.Tech CSE (AI), year 2. Four End Sem papers from Dec 2022 to Dec 2025 with marking schemes and the complete five-unit syllabus.',
+    fileSizeNote: '4 PDFs (Dec 2022 – Dec 2025), about 3.4 MB, no sign-in needed.',
+    ruleAriaLabel:
+      'A rule: IF subject = Data Structures AND papers = 4 THEN zip(papers) AND download().',
+    ruleLines: [
+      { keyword: 'IF', text: '    subject = "Data Structures"', length: 33 },
+      { keyword: 'AND', text: '   papers = 4', length: 16 },
+      { keyword: 'THEN', text: '  zip(papers)', length: 17 },
+      { keyword: 'AND', text: '   download()', length: 16 },
+    ],
+    marqueeWords: [
+      'Arrays & Pointers',
+      'Linked Lists',
+      'Doubly & Circular',
+      'Stacks',
+      'Postfix & Prefix',
+      'Circular Queue',
+      'Binary Search',
+      'Quick & Bubble Sort',
+      'Hashing',
+      'AVL Trees',
+      'BFS & DFS',
+    ],
+    papers: [
+      {
+        id: 'ds-dec-2025',
+        title: 'End Sem, Dec 2025',
+        meta: '60 marks, 3 hours · CS3CO31 / BC3CO36 (T). Question paper with marking rubric.',
+        tag: 'Latest',
+        filename: 'CS3CO31_Data-Structures_Dec-2025_Paper-and-Rubric.pdf',
+        pdfUrl: '/papers/ds/ds-dec-2025.pdf',
+        thumbUrl: '/papers/ds/ds-dec-2025-thumb.jpg',
+        pageUrls: [
+          '/papers/ds/ds-dec-2025-p1.jpg',
+          '/papers/ds/ds-dec-2025-p2.jpg',
+          '/papers/ds/ds-dec-2025-p3.jpg',
+          '/papers/ds/ds-dec-2025-p4.jpg',
+        ],
+      },
+      {
+        id: 'ds-dec-2024',
+        title: 'End Sem, Dec 2024',
+        meta: '60 marks, 3 hours · CS3CO31 / BC3CO36. Question paper and marking scheme.',
+        tag: 'Marking scheme included',
+        filename: 'CS3CO31_Data-Structures_Dec-2024_Paper-and-Marking-Scheme.pdf',
+        pdfUrl: '/papers/ds/ds-dec-2024.pdf',
+        thumbUrl: '/papers/ds/ds-dec-2024-thumb.jpg',
+        pageUrls: [
+          '/papers/ds/ds-dec-2024-p1.jpg',
+          '/papers/ds/ds-dec-2024-p2.jpg',
+          '/papers/ds/ds-dec-2024-p3.jpg',
+        ],
+      },
+      {
+        id: 'ds-dec-2023',
+        title: 'End Sem, Dec 2023',
+        meta: '60 marks, 3 hours · CS3CO31 / IT3CO38 / BC3CO36. Question paper and marking scheme.',
+        tag: 'Marking scheme included',
+        filename: 'CS3CO31_Data-Structures_Dec-2023_Paper-and-Marking-Scheme.pdf',
+        pdfUrl: '/papers/ds/ds-dec-2023.pdf',
+        thumbUrl: '/papers/ds/ds-dec-2023-thumb.jpg',
+        pageUrls: [
+          '/papers/ds/ds-dec-2023-p1.jpg',
+          '/papers/ds/ds-dec-2023-p2.jpg',
+          '/papers/ds/ds-dec-2023-p3.jpg',
+        ],
+      },
+      {
+        id: 'ds-dec-2022',
+        title: 'End Sem, Dec 2022',
+        meta: '60 marks, 3 hours · CS3CO31 / IT3CO02 / BC3CO36. Question paper and marking scheme.',
+        tag: 'Marking scheme included',
+        filename: 'CS3CO31_Data-Structures_Dec-2022_Paper-and-Marking-Scheme.pdf',
+        pdfUrl: '/papers/ds/ds-dec-2022.pdf',
+        thumbUrl: '/papers/ds/ds-dec-2022-thumb.jpg',
+        pageUrls: [
+          '/papers/ds/ds-dec-2022-p1.jpg',
+          '/papers/ds/ds-dec-2022-p2.jpg',
+          '/papers/ds/ds-dec-2022-p3.jpg',
+          '/papers/ds/ds-dec-2022-p4.jpg',
+        ],
+      },
+    ],
+    zipFilename: 'Medicaps_CS3CO31_Data-Structures_Papers.zip',
+    zipSuccessMessage: 'Saved the ZIP with 4 papers.',
+    zipBannerTitle: 'Take all four papers with you',
+    zipBannerDescription:
+      'One ZIP with all four End Sem papers and marking schemes, ready for offline revision.',
+    paperYearLabels: ['Dec 2022', 'Dec 2023', 'Dec 2024', 'Dec 2025'],
+    paperYearShortHeaders: ['’22', '’23', '’24', '’25'],
+    topicsIntroSuffix:
+      'topics came up across all four papers. Each dot marks a paper that asked about the topic: Dec 2022 through Dec 2025, left to right.',
+    repeatTopics: [
+      {
+        heading: 'Unit 1 · Basics, Arrays & Recursion',
+        topics: [
+          ['Data structures, ADT & linear / non-linear / persistent', '1111'],
+          ['Array address calculation (row-major & column-major)', '1110'],
+          ['Array programs (insert, delete, reverse, copy)', '1011'],
+          ['Pointers & recursion tracing', '1111'],
+        ],
+      },
+      {
+        heading: 'Unit 2 · Linked Lists',
+        topics: [
+          ['Linked list basics & advantages over arrays', '1111'],
+          ['Doubly linked list structure & operations', '1111'],
+          ['Circular linked list (applications, insert/delete/traverse)', '1101'],
+          ['Singly linked list operations & dynamic creation', '1011'],
+        ],
+      },
+      {
+        heading: 'Unit 3 · Stacks & Queues',
+        topics: [
+          ['Stack operations (push, pop, overflow & underflow)', '1111'],
+          ['Infix, postfix & prefix conversion / evaluation', '1111'],
+          ['Circular queue vs simple / priority queue', '1111'],
+          ['Queue operations (enqueue, dequeue & linked queue)', '1101'],
+        ],
+      },
+      {
+        heading: 'Unit 4 · Searching, Sorting & Hashing',
+        topics: [
+          ['Binary search vs linear search', '1111'],
+          ['Bubble sort algorithm & step-by-step trace', '0111'],
+          ['Quick, selection, insertion & radix sort', '1111'],
+          ['Hashing & collision resolution (chaining / probing)', '1111'],
+        ],
+      },
+      {
+        heading: 'Unit 5 · Trees & Graphs',
+        topics: [
+          ['Binary tree traversals (inorder, preorder, postorder)', '1111'],
+          ['AVL tree balancing & BST insertion', '1111'],
+          ['Graphs, representations & traversal (BFS / DFS)', '1111'],
+          ['Threaded binary tree, heap & tree types', '1110'],
+        ],
+      },
+    ],
+    topicsFootnote:
+      'Topics are grouped across the five Data Structures units from CS3CO31 / IT3CO02 / IT3CO38 / BC3CO36 End Sem papers (Dec 2022 – Dec 2025).',
+    syllabus: {
+      courseCodeNote:
+        'CS3CO31 / BC3CO36 Data Structures · Five prescribed curriculum units.',
+      units: [
+        {
+          unit: 'Unit I',
+          title: 'Introduction to Data Structures & Arrays',
+          topics: [
+            'Definitions and Types of Data Structures',
+            'Concept of Linear and Non-Linear, Static and Dynamic, Primitive and Non-Primitive, Persistent and Non-Persistent Data structure',
+            'Overview of array, one dimensional array and multidimensional array',
+            'Pointers and Recursive functions',
+          ],
+        },
+        {
+          unit: 'Unit II',
+          title: 'Linked Lists & Operations',
+          topics: [
+            'Concept of Linked List organization',
+            'Singly List, Doubly List, Circular list and doubly circular Linked List Operations',
+            'Linked list implementation of stack and queue',
+            'Applications of Linked List data structure',
+          ],
+        },
+        {
+          unit: 'Unit III',
+          title: 'Stacks and Queues',
+          topics: [
+            'Stack, Primitive Stack operations, Array Implementation of Stack, Multiple Stack',
+            'Application of stack: Prefix and Postfix Expressions, Evaluation of postfix expression, Recursion, Tower of Hanoi Problem',
+            'Queue, Overview of Queue, Operations on Queue, Circular Queues, Array implementation of Queues',
+            'Dequeue and Priority Queue',
+          ],
+        },
+        {
+          unit: 'Unit IV',
+          title: 'Searching and Sorting Techniques',
+          topics: [
+            'Searching and Sorting: Sequential search, Binary Search',
+            'Internal and external Sort: Bubble Sort, Selection Sort, Insertion Sort, Shell Sort, Radix Sort, Quick Sort and Merge Sort',
+            'Hashing: Hash Function, Collision Resolution Strategies',
+            'Storage Management: Garbage Collection and Compaction',
+          ],
+        },
+        {
+          unit: 'Unit V',
+          title: 'Trees and Graphs',
+          topics: [
+            'Trees: Basic terminology, Binary Trees, Binary Tree Representation, Complete Binary Tree, Algebraic Expressions, Extended Binary Trees',
+            'Array and Linked Representation of Binary trees, Tree Traversal, Threaded Binary trees, AVL tree, Heaps',
+            'Graphs: Basic terminology and types of Graph, Representations of Graphs, Graph Traversal',
+          ],
+        },
+      ],
+    },
+    footerText:
+      'CS3CO31 Data Structures · Department of CSE (AI), Medicaps University. Papers belong to Medicaps University and are shared here for students preparing for end-sem exams.',
   },
 };

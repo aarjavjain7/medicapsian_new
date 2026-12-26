@@ -387,7 +387,7 @@ export function SubjectPortalView({
                 + Upload PYQ
               </button>
             </div>
-            <small className="block mt-4 text-[#bcbee8] text-[13px]">
+            <small className="block mt-4 text-[#c4dbd3] text-[13px]">
               {config.fileSizeNote}
             </small>
           </div>

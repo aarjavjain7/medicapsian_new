@@ -17,9 +17,11 @@ import {
   subscribeContributions,
   type ContributionItem,
 } from './lib/contributions';
+import { Snowflake } from 'lucide-react';
 import { CursorAura } from './components/CursorAura';
 import { CommunitySubjectModal } from './components/CommunitySubjectModal';
 import { ContributionCard } from './components/ContributionCard';
+import { FestiveLights } from './components/FestiveLights';
 import { PaperLightbox, type PreviewTarget } from './components/PaperLightbox';
 import { SnowField } from './components/SnowField';
 import { SubjectPortalView } from './components/SubjectPortalView';
@@ -356,6 +358,7 @@ export default function App() {
   return (
     <>
       <div className="hub-progress" aria-hidden="true" />
+      <FestiveLights />
       <SnowField />
       <CursorAura />
 
@@ -409,7 +412,10 @@ export default function App() {
 
       <main className="relative z-1">
         <section ref={s0Ref} className="hub-sec show hub-hero-sec" id="s0">
-          <div className="hub-eye">MEDIBUDDY · Medicaps University · Student run</div>
+          <div className="hub-eye flex items-center gap-2">
+            <span>MEDIBUDDY · Medicaps University · Winter Edition</span>
+            <Snowflake size={13} strokeWidth={2} className="opacity-75 shrink-0" aria-hidden="true" />
+          </div>
           <h1 className="hub-h1">
             Every past paper,
             <br />
@@ -868,8 +874,8 @@ export default function App() {
       </div>
 
       <footer className="relative z-1 text-center text-[var(--mut)] text-[14px] pt-7.5 px-6 pb-14">
-        MEDIBUDDY · Made by students, for students. This site is not run by the university. Papers
-        belong to their original owners.
+        Happy Holidays · MEDIBUDDY · Made by students, for students. This site is not run by the
+        university. Papers belong to their original owners.
       </footer>
     </>
   );

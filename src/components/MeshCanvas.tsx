@@ -102,7 +102,7 @@ export function MeshCanvas({ scrollContainerRef }: MeshCanvasProps) {
         if (pointerIn && !rm) {
           const pd = Math.hypot(a.x - pointerX, ay - pointerY);
           if (pd < 180) {
-            ctx.strokeStyle = `rgba(255,140,170,${0.48 * (1 - pd / 180)})`;
+            ctx.strokeStyle = `rgba(232,198,122,${0.44 * (1 - pd / 180)})`;
             ctx.lineWidth = 1.1;
             ctx.beginPath();
             ctx.moveTo(pointerX, pointerY);
